@@ -145,6 +145,8 @@ spec:
             {{- end }}
             {{- end }}
             {{- if and .Values.livekit .Values.livekit.enabled }}
+            - name: LIVEKIT_ENABLED
+              value: "true"
             - name: LIVEKIT_URL
               value: {{ include "fynncloud.livekit.publicUrl" . | quote }}
             - name: LIVEKIT_INTERNAL_URL
